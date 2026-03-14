@@ -32,7 +32,9 @@ clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
 
 test:
-	@echo "no testing"
+	@echo "testing shortcode"
+	$(CC) $(CFLAGS) -o build/test_shortcode tests/test_shortcode.c
+	./build/test_shortcode
 
 # delcare these are not file names
 .PHONY: all clean test
