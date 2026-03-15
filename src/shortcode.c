@@ -34,3 +34,26 @@ void id_to_shortcode(uint64_t id, char *out,size_t out_size){
     out[write_len]='\0';
 }
 
+uint64_t shortcode_to_id(const char *code){
+    uint64_t result=0;
+
+    for(int i=0;code[i]!='\0';i++){
+        char c=code[i];
+        int value;
+
+        if (c>='0' && c<='9'){
+            value=c-'0'; // '0' -> 0 ,'9'->9
+        }else if (c>='a' && c<='z'){
+            value=c-'a'+10; //'a'->10, ..',z'->35
+        }else if (c>='A' && c<='Z'){
+            value = c-'A'+36; //'A'->36, ..'Z'->61
+        }else{
+            value=0; //invalid char
+        }
+
+        
+        result=result*62+value;
+    }
+
+    return -1;
+}
