@@ -55,5 +55,5 @@ uint64_t shortcode_to_id(const char *code){
         result=result*62+value;
     }
 
-    return -1;
+    return result-1;
 }
