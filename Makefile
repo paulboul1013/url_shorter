@@ -31,10 +31,11 @@ $(BUILD_DIR):
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
 
-test:
-	@echo "testing shortcode"
-	$(CC) $(CFLAGS) -o build/test_shortcode tests/test_shortcode.c
-	./build/test_shortcode
+test: $(BUILD_DIR) test_shortcode
+
+test_shortcode: $(BUILD_DIR)/shortcode.o
+	$(CC) $(CFLAGS) -o $(BUILD_DIR)/test_shortcode tests/test_shortcode.c $(BUILD_DIR)/shortcode.o
+	$(BUILD_DIR)/test_shortcode
 
 # delcare these are not file names
-.PHONY: all clean test
+.PHONY: all clean test test_shortcode
